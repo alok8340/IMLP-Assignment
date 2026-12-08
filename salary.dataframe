@@ -1,0 +1,33 @@
+import pandas as pd
+
+# Creating employee salary DataFrame
+
+data = {
+    'Name': ['Rahul', 'Aman', 'Rohit', 'Raj', 'Mohan', 'Sohan'],
+    'Department': ['IT', 'HR', 'IT', 'HR', 'Sales', 'Sales'],
+    'Salary': [30000, 25000, 40000, 35000, 28000, 32000]
+}
+
+df = pd.DataFrame(data)
+
+print("Employee Data:")
+print(df)
+
+# Group employees department-wise
+
+group = df.groupby('Department')
+
+# Calculate average salary
+
+print("\nDepartment-wise Average Salary:")
+print(group['Salary'].mean())
+
+# Calculate total salary
+
+print("\nDepartment-wise Total Salary:")
+print(group['Salary'].sum())
+
+# Count employees in each department
+
+print("\nDepartment-wise Employee Count:")
+print(group['Salary'].count())
