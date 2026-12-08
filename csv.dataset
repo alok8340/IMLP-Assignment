@@ -1,0 +1,24 @@
+import pandas as pd
+
+# Step 1: Load CSV dataset
+
+df = pd.read_csv("students.csv")
+
+# Step 2: Display first five rows
+
+print("First Five Rows:")
+print(df.head())
+
+# Step 3: Add a new calculated column
+
+df["Total"] = df["Maths"] + df["Science"]
+
+print("\nAfter Adding Total Column:")
+print(df)
+
+# Step 4: Drop columns containing missing values
+
+df = df.dropna(axis=1)
+
+print("\nAfter Dropping Columns with Missing Values:")
+print(df)
